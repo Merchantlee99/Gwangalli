@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>밤빛 광안 — Gwangalli Light World</title>
+<meta name="description" content="광안리의 밤을 천천히 걷는 짧은 인터랙티브 산책. A short third-person night walk along Gwangalli." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1220'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23FFD166'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FFD166' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<canvas id="world" aria-label="밤빛 광안 월드"></canvas>
+
+<!-- L13 · minimal UI overlay -->
+<header id="topbar" class="ui-fade hidden" aria-hidden="true">
+  <div class="wordmark"><span id="wm-ko">밤빛 광안</span><span id="wm-en" class="wm-sub">GWANGALLI LIGHT WORLD</span></div>
+  <div class="top-controls">
+    <button id="btn-music" class="quiet-toggle" aria-pressed="true" aria-label="배경음악 켜고 끄기">
+      <span class="music-dot" aria-hidden="true"></span><span id="music-label">♪ ON</span>
+    </button>
+    <span class="toggle-sep" aria-hidden="true">|</span>
+    <button id="btn-lang" class="quiet-toggle lang-toggle" aria-label="언어 전환 Korean / English">
+      <span id="lang-ko" class="lang on">KO</span><span class="lang-sep">·</span><span id="lang-en" class="lang">EN</span>
+    </button>
+  </div>
+</header>
+
+<div id="nodes" class="ui-fade hidden" aria-hidden="true">
+  <span class="node" data-npc="harin"></span>
+  <span class="node" data-npc="dogyeom"></span>
+  <span class="node" data-npc="minju"></span>
+</div>
+
+<div id="prompt" class="hidden"><span class="key">Space</span><span id="prompt-text">대화</span></div>
+
+<div id="hint" class="hidden"></div>
+
+<section id="dialogue" class="hidden" aria-live="polite">
+  <canvas id="portrait" width="120" height="120"></canvas>
+  <div class="d-body">
+    <div id="d-name"></div>
+    <div id="d-text"></div>
+    <div id="d-choices" class="hidden">
+      <button class="choice" data-i="0"><span class="c-dot"></span><span class="c-text"></span><span class="c-arrow">›</span></button>
+      <button class="choice" data-i="1"><span class="c-dot"></span><span class="c-text"></span><span class="c-arrow">›</span></button>
+    </div>
+  </div>
+  <div id="d-adv" aria-hidden="true">▾</div>
+</section>
+
+<button id="replay" class="hidden">다시 보기</button>
+
+<div id="reward" class="hidden" role="dialog" aria-label="reward">
+  <div class="reward-card">
+    <img id="reward-img" alt="" />
+    <div class="reward-meta">
+      <span id="reward-caption"></span>
+      <span id="reward-close-hint" class="reward-hint"></span>
+    </div>
+  </div>
+</div>
+
+<div id="touch-controls" class="hidden" aria-hidden="true">
+  <div id="tz-left" class="t-zone"><span class="t-chevron">‹</span></div>
+  <div id="tz-right" class="t-zone"><span class="t-chevron">›</span></div>
+</div>
+
+<div id="enter-overlay" class="hidden">
+  <div class="enter-inner">
+    <h1 id="enter-title">밤빛 광안</h1>
+    <p id="enter-sub">광안리의 밤을 천천히 걷는 짧은 산책</p>
+    <p id="enter-cta"><span class="enter-dot"></span><span id="enter-cta-text">클릭해서 입장</span></p>
+  </div>
+</div>
+
+<div id="loading-overlay">
+  <div class="load-dots"><span></span><span></span><span></span></div>
+  <p id="loading-text">불을 켜는 중…</p>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
